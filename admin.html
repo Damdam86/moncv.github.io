@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — CV Damien Cohen</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1224'/%3E%3Ctext x='50' y='68' font-size='50' font-family='monospace' font-weight='700' fill='%2338bdf8' text-anchor='middle'%3E%E2%9A%99%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="admin-body">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="admin-topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">DC</span>
+      <span class="brand-text">Admin <span class="mono" style="color:var(--text-mute)">/ CV</span></span>
+    </a>
+    <div class="topbar-actions">
+      <a href="index.html" class="btn btn-icon" title="Voir le CV" target="_blank" rel="noopener">↗ CV</a>
+      <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Thème"><span class="theme-icon-dark">◐</span></button>
+      <button id="logout-btn" class="btn" type="button" hidden>Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- ÉCRAN DE CONNEXION -->
+    <section id="login-view" class="login-view">
+      <div class="login-card">
+        <div class="login-head">
+          <div class="login-icon">🔐</div>
+          <h1>Espace d'administration</h1>
+          <p class="login-sub">Connecte-toi avec un <strong>jeton d'accès GitHub</strong> pour modifier ton CV. Les changements sont écrits directement dans le dépôt (fichier <code>data.json</code>) et le site se met à jour automatiquement.</p>
+        </div>
+
+        <form id="login-form" class="login-form">
+          <label class="field">
+            <span class="field-label">Jeton d'accès GitHub (Personal Access Token)</span>
+            <input type="password" id="token-input" autocomplete="off" placeholder="github_pat_… ou ghp_…" required />
+            <span class="field-hint">Fine-grained token avec la permission <em>Contents: Read and write</em> sur ce dépôt, ou token classique avec le scope <em>repo</em>.</span>
+          </label>
+
+          <details class="repo-config">
+            <summary>Configuration du dépôt (avancé)</summary>
+            <div class="config-grid">
+              <label class="field"><span class="field-label">Propriétaire</span><input type="text" id="owner-input" /></label>
+              <label class="field"><span class="field-label">Dépôt</span><input type="text" id="repo-input" /></label>
+              <label class="field"><span class="field-label">Branche</span><input type="text" id="branch-input" value="main" /></label>
+              <label class="field"><span class="field-label">Fichier</span><input type="text" id="path-input" value="data.json" /></label>
+            </div>
+          </details>
+
+          <label class="remember">
+            <input type="checkbox" id="remember-input" checked />
+            <span>Mémoriser le jeton sur cet appareil (localStorage)</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-lg" id="login-submit">Se connecter</button>
+          <p id="login-error" class="login-error" hidden></p>
+        </form>
+
+        <details class="help-token">
+          <summary>Comment créer un jeton ?</summary>
+          <ol>
+            <li>Va sur <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Settings → Developer settings → Fine-grained tokens</a>.</li>
+            <li>Donne accès au dépôt <code id="help-repo">Damdam86/moncv.github.io</code> uniquement.</li>
+            <li>Dans <em>Repository permissions</em>, mets <strong>Contents → Read and write</strong>.</li>
+            <li>Génère le jeton, copie-le, et colle-le ci-dessus.</li>
+          </ol>
+          <p class="field-hint">Le jeton reste sur ton navigateur (il n'est envoyé qu'à l'API GitHub). Ne le partage jamais.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ÉDITEUR -->
+    <section id="editor-view" class="editor-view" hidden>
+      <div class="editor-bar">
+        <div class="editor-bar-left">
+          <span class="conn-badge" id="conn-badge"><span class="dot"></span> <span id="conn-user">connecté</span></span>
+          <span class="mono editor-meta" id="editor-meta"></span>
+        </div>
+        <div class="editor-bar-right">
+          <button class="btn" id="tab-form" type="button">Formulaire</button>
+          <button class="btn" id="tab-json" type="button">JSON brut</button>
+          <button class="btn btn-primary" id="save-btn" type="button">💾 Enregistrer</button>
+        </div>
+      </div>
+
+      <div id="save-status" class="save-status" hidden></div>
+
+      <!-- Onglet formulaire -->
+      <div id="form-panel" class="form-panel">
+        <nav class="section-nav" id="section-nav"></nav>
+        <div id="form-sections"></div>
+      </div>
+
+      <!-- Onglet JSON -->
+      <div id="json-panel" class="json-panel" hidden>
+        <p class="field-hint">Édition directe du JSON. Le bouton « Appliquer » vérifie la syntaxe et recharge le formulaire.</p>
+        <textarea id="json-editor" spellcheck="false"></textarea>
+        <div class="json-actions">
+          <button class="btn" id="json-apply" type="button">Appliquer au formulaire</button>
+          <span id="json-error" class="json-error"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>

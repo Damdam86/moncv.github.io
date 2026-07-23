@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "version": 1,
+    "lastUpdated": "2026-07-23",
+    "lang": "fr"
+  },
+  "profile": {
+    "firstName": "Damien",
+    "lastName": "COHEN",
+    "headline": "Data Analyst · Spécialisé IA & Innovation",
+    "subheadline": "Ancien Directeur de la communication · Chef de projet innovation",
+    "location": "Grenoble, France",
+    "photo": "assets/img/profile.jpg",
+    "photoAlt": "Photo de Damien Cohen",
+    "available": true,
+    "availableLabel": "Ouvert aux opportunités Data / IA",
+    "terminalLines": [
+      "Data Analyst orienté IA",
+      "10+ ans en projets d'innovation",
+      "8× au CES de Las Vegas",
+      "Curieux, autonome, geek assumé"
+    ]
+  },
+  "contact": {
+    "email": "cohen.damien@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/damiencohen/",
+    "github": "https://github.com/Damdam86",
+    "website": "https://damdam86.github.io"
+  },
+  "about": {
+    "title": "whoami",
+    "paragraphs": [
+      "Fort de plus de dix ans d'expérience en communication digitale et en pilotage de projets d'innovation, j'ai évolué dans des contextes exigeants : Direction Générale de l'Armement, Ambassade de France au Canada, ou encore le programme Easytech de l'IRT Nanoelec, soutenu par la Région Auvergne-Rhône-Alpes.",
+      "J'ai représenté ces structures sur de nombreux salons en France et à l'étranger (CES de Las Vegas — 8 éditions —, SIDO à Lyon, etc.), en accompagnant des entreprises dans leurs démarches de financement, d'innovation et d'implantation.",
+      "Passionné par les nouvelles technologies, j'ai accompagné des centaines de projets en collaboration étroite avec des laboratoires de recherche et des entreprises innovantes. Je maîtrise les règles de sécurité et de confidentialité et possède une solide formation en stratégie internationale, défense et gestion de crise (Master IRIS, Licence en sciences politiques).",
+      "Aujourd'hui Data Analyst spécialisé dans le développement en IA, je combine cette culture de l'innovation avec des compétences techniques en analyse de données, pipelines et modélisation. Sociable, diplomate, agile et curieux, j'aime apprendre et relever de nouveaux défis."
+    ]
+  },
+  "experiences": [
+    {
+      "company": "Minalogic",
+      "period": "2014 – 2024",
+      "duration": "10 ans",
+      "location": "Grenoble",
+      "current": false,
+      "roles": [
+        {
+          "title": "Directeur de la communication",
+          "period": "Juil. 2022 – Juil. 2024",
+          "bullets": [
+            "Stratégie et pilotage de la communication",
+            "Gestion des réseaux sociaux et création de contenu digital",
+            "Reporting et analyse des retombées médiatiques"
+          ]
+        },
+        {
+          "title": "Responsable Animation Réseau",
+          "period": "Févr. 2021 – Juil. 2022",
+          "bullets": [
+            "Animation et modération de communautés",
+            "Lancement et développement d'une plateforme dédiée"
+          ]
+        },
+        {
+          "title": "Responsable programme EASYTECH / EASYINDUS",
+          "period": "Août 2014 – Févr. 2021",
+          "bullets": [
+            "Management du dispositif pour plus de 400 entreprises accompagnées",
+            "Coordination avec partenaires et laboratoires, gestion d'un fonds de plus de 6 M€",
+            "Création d'outils de communication et représentation sur salons internationaux (CES, SIDO, MEDPI)"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Genea-Art",
+      "period": "Sept. 2020 – Janv. 2024",
+      "duration": "3 ans 5 mois",
+      "location": "Fontaine",
+      "current": false,
+      "roles": [
+        {
+          "title": "Co-fondateur",
+          "period": "Sept. 2020 – Janv. 2024",
+          "bullets": [
+            "Création et gestion d'une plateforme innovante pour la création et l'impression d'arbres généalogiques"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "CODEL",
+      "period": "Sept. 2012 – Juil. 2014",
+      "duration": "1 an 11 mois",
+      "location": "Chartres",
+      "current": false,
+      "roles": [
+        {
+          "title": "Chargé de Mission Prospection",
+          "period": "Sept. 2012 – Juil. 2014",
+          "bullets": [
+            "Prospection et accompagnement d'entreprises",
+            "Conseil en implantation et mise en réseau",
+            "Participation à la plateforme de crowdfunding « Coupdepousse28.com »"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Ambassade de France au Canada",
+      "period": "Juil. 2011 – Janv. 2012",
+      "duration": "7 mois",
+      "location": "Ottawa",
+      "current": false,
+      "roles": [
+        {
+          "title": "Chargé de mission",
+          "period": "Juil. 2011 – Janv. 2012",
+          "bullets": [
+            "Analyse de marché et veille économique",
+            "Représentation sur divers salons"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Direction Générale de l'Armement",
+      "period": "Mars 2011 – Juil. 2011",
+      "duration": "5 mois",
+      "location": "Bagneux",
+      "current": false,
+      "roles": [
+        {
+          "title": "Chargé de mission",
+          "period": "Mars 2011 – Juil. 2011",
+          "bullets": [
+            "Réalisation d'une étude d'opportunité sur une technologie de rupture",
+            "Benchmark, élaboration d'un business plan et analyse SWOT"
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Wild Code School",
+      "degree": "Data Analyst",
+      "period": "Sept. 2024 – Fév. 2025",
+      "description": "Bootcamp intensif combinant théorie et pratique pour maîtriser l'analyse de données via des outils modernes.",
+      "link": "https://www.wildcodeschool.com/fr-fr/formations/data-analyst",
+      "highlight": true
+    },
+    {
+      "school": "IRIS Sup'",
+      "degree": "Master 2 — Analyste en stratégie internationale, Défense, Sécurité et Gestion de crise",
+      "period": "2009 – 2011",
+      "description": "Vice-Président de l'Association des Étudiants.",
+      "link": "",
+      "highlight": false
+    },
+    {
+      "school": "Université Jean Moulin Lyon 3",
+      "degree": "Licence en Science politique",
+      "period": "2004 – 2007",
+      "description": "",
+      "link": "",
+      "highlight": false
+    }
+  ],
+  "projects": [
+    {
+      "name": "Meetflix",
+      "tagline": "Système de recommandation de films",
+      "description": "Système de recommandation de films basé sur du machine learning, avec interface interactive.",
+      "tags": ["Python", "Streamlit", "Scikit-learn", "TMDB API", "OpenAI"],
+      "link": "https://github.com/Damdam86/Meetflix",
+      "status": "done"
+    },
+    {
+      "name": "StarHub / WildTech",
+      "tagline": "Annuaire des startups françaises",
+      "description": "Base de données de startups françaises avec pipeline ETL complet, enrichissement IA et visualisation interactive.",
+      "tags": ["Prefect", "Selenium", "AWS S3", "PostgreSQL", "Dash"],
+      "link": "https://github.com/Damdam86/WildTech",
+      "status": "wip"
+    },
+    {
+      "name": "Ce CV en ligne",
+      "tagline": "CV interactif + admin GitHub API",
+      "description": "CV data-driven avec panneau d'administration écrivant directement dans le repo via l'API GitHub, et export PDF 1 page.",
+      "tags": ["JavaScript", "GitHub API", "HTML/CSS", "Claude Code"],
+      "link": "https://github.com/Damdam86/moncv.github.io",
+      "status": "done"
+    }
+  ],
+  "skillGroups": [
+    {
+      "category": "Data & IA",
+      "skills": [
+        { "name": "Python", "level": 80 },
+        { "name": "SQL", "level": 75 },
+        { "name": "Pandas / NumPy", "level": 80 },
+        { "name": "Scikit-learn", "level": 65 },
+        { "name": "Dataviz (Plotly, Seaborn)", "level": 75 }
+      ]
+    },
+    {
+      "category": "Outils & Pipelines",
+      "skills": [
+        { "name": "Streamlit / Dash", "level": 75 },
+        { "name": "Prefect (ETL)", "level": 60 },
+        { "name": "PostgreSQL", "level": 65 },
+        { "name": "Selenium / Scraping", "level": 65 },
+        { "name": "AWS S3", "level": 55 }
+      ]
+    },
+    {
+      "category": "Projets & Communication",
+      "skills": [
+        { "name": "Gestion de projet", "level": 90 },
+        { "name": "Communication digitale", "level": 90 },
+        { "name": "Innovation & veille tech", "level": 90 },
+        { "name": "Relations publiques", "level": 85 }
+      ]
+    }
+  ],
+  "achievements": [
+    { "icon": "🎰", "title": "8× CES Las Vegas", "detail": "8 éditions du plus grand salon tech mondial" },
+    { "icon": "🏢", "title": "400+ entreprises", "detail": "accompagnées via EASYTECH / EASYINDUS" },
+    { "icon": "💶", "title": "Fonds de 6 M€", "detail": "gestion d'un dispositif d'innovation" },
+    { "icon": "🌍", "title": "International", "detail": "Ambassade de France au Canada, salons à l'étranger" },
+    { "icon": "🚀", "title": "Reconversion Data", "detail": "de la com' à la data science en 2025" }
+  ],
+  "interests": [
+    { "icon": "🕹️", "label": "Jeux rétro & de gestion" },
+    { "icon": "🏙️", "label": "City builders" },
+    { "icon": "🎸", "label": "Nickelback" },
+    { "icon": "🌌", "label": "Stargate" },
+    { "icon": "📱", "label": "Dernières innovations tech" },
+    { "icon": "🤖", "label": "IA & data" }
+  ],
+  "languages": [
+    { "name": "Français", "level": "Langue maternelle" },
+    { "name": "Anglais", "level": "Professionnel" }
+  ]
+}

@@ -1,270 +1,72 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <title>CV de Damien COHEN</title>
-  <link rel="stylesheet" href="style.css"/>
-  <style>
-    /* Styles de base */
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 900px;
-      margin: 20px auto;
-      padding: 0 20px;
-      background: #f7f7f7;
-      color: #333;
-      line-height: 1.6;
-    }
-    header, section {
-      background: #fff;
-      margin-bottom: 20px;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    header img {
-      display: block;
-      margin: 0 auto 10px;
-      width: 150px;
-      border-radius: 50%;
-      transition: transform 0.3s ease-in-out;
-    }
-    header img:hover {
-      transform: scale(1.1);
-    }
-    h1, h2, h3, h4 {
-      text-align: center;
-      margin-bottom: 10px;
-    }
-    a {
-      color: #0066cc;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    /* Détails repliables */
-    details {
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-    details summary {
-      font-weight: bold;
-      font-size: 1.1em;
-      padding: 5px;
-      background: #eaeaea;
-      border-radius: 4px;
-      transition: transform 0.3s ease-in-out;
-    }
-    details summary:hover {
-      transform: scale(1.02);
-    }
-    details p, details ul {
-      margin-left: 20px;
-    }
-    /* Cartes projets */
-    .project-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 15px;
-      margin-top: 10px;
-    }
-    .project-card {
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      padding: 10px;
-      background: #fafafa;
-      transition: transform 0.3s ease-in-out;
-    }
-    .project-card:hover {
-      transform: scale(1.05);
-    }
-    .project-card summary {
-      cursor: pointer;
-      font-weight: bold;
-      padding: 5px;
-      background: #e0e0e0;
-      border-radius: 4px;
-    }
-    .headline {
-        text-align: center;
-        font-size: 1.8em; /* Ajustez la taille selon vos préférences */
-        font-weight: bold; /* Facultatif : rend le texte en gras */
-        margin: 20px 0; /* Facultatif : ajoute un peu d'espace autour */
-    }
-    #about {
-    padding: 20px;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    margin-bottom: 20px;
-    }
-    #about h2 {
-    text-align: center;
-    margin-bottom: 20px;
-    }
-    #about p {
-    margin-bottom: 15px;
-    text-align: justify; /* Optionnel : pour un alignement justifié */
-    line-height: 1.6;
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Damien Cohen — Data Analyst · IA & Innovation</title>
+  <meta name="description" content="CV en ligne de Damien Cohen, Data Analyst spécialisé IA & Innovation. 10+ ans en projets d'innovation, 8× au CES de Las Vegas." />
 
-  </style>
+  <!-- Open Graph -->
+  <meta property="og:title" content="Damien Cohen — Data Analyst · IA & Innovation" />
+  <meta property="og:description" content="CV interactif d'un data analyst orienté IA. Curiosité tech, innovation et data." />
+  <meta property="og:type" content="profile" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/print.css" media="print" id="print-css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1224'/%3E%3Ctext x='50' y='68' font-size='54' font-family='monospace' font-weight='700' fill='%2338bdf8' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
+  <!-- Fond animé subtil (grille + lueur) -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
-  <!-- En-tête -->
-  <header>
-    <img src="https://media.licdn.com/dms/image/v2/C5603AQGKY4oUCOL5uA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1517443718071?e=1744243200&v=beta&t=SpHnO5PNI4R7BEVcUMEqV4aOI9dM-pRf5X1ciTUf2Ps" alt="Photo de profil">
-    <h1>Damien COHEN</h1>
-    <p class="headline">Data Analyst / Chef de projet / Directeur de la communication</p>
-    </header>
+  <!-- Barre de navigation -->
+  <header class="topbar" id="topbar">
+    <a href="#top" class="brand">
+      <span class="brand-mark">DC</span>
+      <span class="brand-text">Damien Cohen<span class="brand-caret">_</span></span>
+    </a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="#about">Profil</a>
+      <a href="#experience">Parcours</a>
+      <a href="#skills">Compétences</a>
+      <a href="#projects">Projets</a>
+      <a href="#education">Formation</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="print-btn" class="btn btn-primary" type="button" title="Exporter en PDF (1 page)">
+        <span aria-hidden="true">⤓</span> PDF
+      </button>
+      <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Changer de thème" title="Thème clair / sombre">
+        <span class="theme-icon-dark" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
 
-  <!-- Qui je suis -->
-  <section id="about">
-    <h2>Qui je suis</h2>
-    <p>
-      Je m'appelle Damien Cohen. Fort de plus de dix ans d'expérience en communication digitale, j'ai piloté des projets innovants et techniques dans des contextes exigeants – que ce soit à la Direction Générale de l’Armement, à l’Ambassade de France au Canada ou sur le programme Easytech de l’IRT Nanoelec, soutenu par la Région Auvergne-Rhône-Alpes.
-    </p>
-    <p>
-      J'ai participé à de nombreux salons en France et à l’étranger (CES à Las Vegas, SIDO à Lyon, etc.), assurant la représentation officielle et le développement territorial. Ces missions m'ont permis d'accompagner des entreprises dans leurs démarches de financement, d'innovation et d'implantation.
-    </p>
-    <p>
-      Passionné par les nouvelles technologies, j'ai eu l'occasion d'accompagner des centaines de projets et de travailler en étroite collaboration avec des laboratoires de recherche et des entreprises innovantes. Je maîtrise parfaitement les règles de sécurité et de confidentialité et possède une solide formation en stratégie internationale, en défense et en gestion de crise (Master IRIS, Licence en sciences politiques).
-    </p>
-    <p>
-      Sociable, diplomate et à l'aise dans les relations publiques, j'ai animé de nombreuses réunions, séances de brainstorming et missions de prospection. Agile, autonome et curieux, j'aime apprendre et relever de nouveaux défis.
-    </p>
-  </section>
-  
-
-  <!-- Expériences professionnelles -->
-  <section id="experience">
-    <h2>Expériences</h2>
-
-    <details>
-      <summary>Minalogic (10 ans)</summary>
-      <p><strong>Directeur de la communication</strong> | Juil. 2022 – Juil. 2024, Grenoble</p>
-      <ul>
-        <li>Stratégie et pilotage de la communication</li>
-        <li>Gestion des réseaux sociaux et création de contenu digital</li>
-        <li>Reporting et analyse des retombées médiatiques</li>
-      </ul>
-      <p><strong>Responsable Animation Réseau</strong> | Févr. 2021 – Juil. 2022</p>
-      <ul>
-        <li>Animation et modération de communautés</li>
-        <li>Lancement et développement d'une plateforme dédiée</li>
-      </ul>
-      <p><strong>Responsable programme EASYTECH / EASYINDUS</strong> | Août 2014 – Févr. 2021, Région de Grenoble</p>
-      <ul>
-        <li>Management du dispositif pour plus de 400 entreprises accompagnées</li>
-        <li>Coordination avec partenaires et laboratoires, gestion d’un fonds de plus de 6M€</li>
-        <li>Création d’outils de communication et représentation sur salons internationaux (CES, SIDO, MEDPI)</li>
-      </ul>
-    </details>
-
-    <details>
-      <summary>Co-fondateur Genea-Art (3 ans 5 mois)</summary>
-      <p>Sept. 2020 – Janv. 2024, Fontaine</p>
-      <p>Création et gestion d'une plateforme innovante pour la création et l'impression d'arbres généalogiques.</p>
-    </details>
-
-    <details>
-      <summary>CODEL - Chargé de Mission Prospection (1 an 11 mois)</summary>
-      <p>Sept. 2012 – Juil. 2014, Chartres</p>
-      <ul>
-        <li>Prospection et accompagnement d'entreprises</li>
-        <li>Conseil en implantation et mise en réseau</li>
-        <li>Participation à la plateforme de Crowdfunding "Coupdepousse28.com"</li>
-      </ul>
-    </details>
-
-    <details>
-      <summary>Ambassade de France au Canada - Chargé de mission (7 mois)</summary>
-      <p>Juil. 2011 – Janv. 2012, Ottawa</p>
-      <ul>
-        <li>Analyse de marché et veille économique</li>
-        <li>Représentation sur divers salons</li>
-      </ul>
-    </details>
-
-    <details>
-      <summary>Direction Générale de l'Armement - Chargé de mission (5 mois)</summary>
-      <p>Mars 2011 – Juil. 2011, Bagneux</p>
-      <ul>
-        <li>Réalisation d'une étude d'opportunité sur une technologie de rupture</li>
-        <li>Benchmark, élaboration d'un business plan et analyse SWOT</li>
-      </ul>
-    </details>
-  </section>
-
-  <!-- Formation -->
-  <section id="formation">
-    <h2>Formation</h2>
-
-    <details open>
-      <summary>Wild Code School</summary>
-      <p><strong>Data Analyst</strong> | Sept. 2024 – Fév. 2025</p>
-      <p>
-        Bootcamp intensif combinant théorie et pratique pour maîtriser l'analyse de données via des outils modernes.  
-        <a href="https://apply.wildcodeschool.com/fr-fr/formation-data-analyst-en-bootcamp?utm_feeditemid=&utm_device=c&utm_term=&utm_source=google&utm_medium=ppc&utm_campaign=FR-GGL-PERFORMANCE+MAX+DATA&hsa_cam=21760099910&hsa_grp=&hsa_mt=&hsa_src=x&hsa_ad=&hsa_acc=4421706736&hsa_net=adwords&hsa_kw=&hsa_tgt=&hsa_ver=3&gad_source=1&gclid=Cj0KCQiAkoe9BhDYARIsAH85cDNFrlGKzZDeGRih45Vsjde54zHOsAPyEW5lbvBc7ONUHyeXDr7J63YaAkbSEALw_wcB" target="_blank">En savoir plus</a>.
-      </p>
-      
-      <h4>Outils & Langages Appris</h4>
-      <ul>
-        <li><strong>Langages :</strong> Python, SQL, HTML &amp; CSS</li>
-        <li><strong>Bibliothèques / Frameworks :</strong> Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Plotly-Express, Streamlit</li>
-        <li><strong>Outils et techniques :</strong> Préparation &amp; nettoyage des données, modélisation statistique</li>
-        <li><strong>Projets spécifiques :</strong> Prefect (pipelines ETL), Selenium (web scraping), AWS3 &amp; PostgreSQL, Dash (tableaux de bord interactifs)</li>
-      </ul>
-      
-      <h4>Projets réalisés</h4>
-      <div class="project-container">
-        <!-- Projet 1 -->
-        <details class="project-card">
-          <summary>Meetflix - Système de recommandation de films</summary>
-          <p>
-            Création d'un système de recommandation de films utilisant Python, HTML/CSS et Streamlit.
-          </p>
-          <ul>
-            <li>Librairies : Pandas, NumPy, Scikit-learn, Matplotlib, Plotly-Express, Seaborn</li>
-            <li>APIs : TMDB &amp; OpenAI</li>
-          </ul>
-          <p>GitHub : <a href="https://github.com/Damdam86/Meetflix" target="_blank">Meetflix</a></p>
-        </details>
-        
-        <!-- Projet 2 -->
-        <details class="project-card">
-          <summary>StarHub (en cours) - Annuaire startups françaises</summary>
-          <p>
-            Création d'une base de données de startups françaises avec un pipeline ETL complet.
-          </p>
-          <ul>
-            <li><strong>Objectifs :</strong> Collecte, nettoyage, pipeline ETL, visualisation interactive et enrichissement IA</li>
-            <li><strong>Outils :</strong> Prefect, Pandas, Selenium, AWS3, PostgreSQL, Dash</li>
-          </ul>
-          <p>GitHub : <a href="https://github.com/Damdam86/WildTech" target="_blank">WildTech</a></p>
-        </details>
-        
-        <!-- Projet 3 -->
-        <details class="project-card">
-          <summary>A venir</summary>
-          <p>Projet à venir...</p>
-        </details>
+  <main id="top">
+    <!-- Le contenu est injecté par app.js à partir de data.json -->
+    <div id="cv-root" aria-live="polite">
+      <div class="loading">
+        <span class="loading-prompt">$</span> chargement du CV<span class="loading-dots"></span>
       </div>
-    </details>
+    </div>
+  </main>
 
-    <details>
-      <summary>IRIS Sup'</summary>
-      <p><strong>Master 2 - Analyste en stratégie internationale, Défense, Sécurité et Gestion de crise</strong> | 2009 – 2011</p>
-      <p>Vice-Président de l'Association des Étudiants.</p>
-    </details>
+  <footer class="site-footer">
+    <p>
+      <span class="mono">&lt;/&gt;</span> Conçu et codé avec
+      <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>
+      · <a href="admin.html" class="admin-link">Espace admin</a>
+    </p>
+    <p class="footer-meta mono" id="footer-meta"></p>
+  </footer>
 
-    <details>
-      <summary>Université Jean Moulin Lyon 3</summary>
-      <p><strong>Licence en Science politique</strong> | 2004 – 2007</p>
-    </details>
-  </section>
+  <button id="to-top" class="to-top" type="button" aria-label="Retour en haut" title="Haut de page">↑</button>
 
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>
