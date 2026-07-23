@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 7,
+    "version": 8,
     "lastUpdated": "2026-07-23",
     "lang": "fr"
   },
@@ -11,9 +11,9 @@
     "subheadline": "Ancien Directeur de la communication · Chef de projet innovation",
     "location": "Grenoble, France",
     "photo": "assets/img/profile.jpg",
-    "photoAlt": "Photo de Damien Cohen",
-    "available": true,
-    "availableLabel": "Ouvert aux opportunités Data / IA",
+    "photoAlt": "Damien Cohen",
+    "available": false,
+    "availableLabel": "Innovation / Data / IA",
     "terminalLines": [
       "Data Analyst orienté IA",
       "10+ ans en projets d'innovation",
@@ -40,7 +40,7 @@
     {
       "company": "Minalogic",
       "period": "2014 – 2026",
-      "duration": "10 ans",
+      "duration": "12 ans",
       "location": "Grenoble",
       "current": true,
       "roles": [
