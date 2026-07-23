@@ -1,0 +1,185 @@
+/* =========================================================================
+   print.css — Export PDF sur 1 seule page A4
+   En-tête pleine largeur + contenu en 2 colonnes compactes.
+   Couleurs claires (ATS / imprimante friendly).
+   Chargé uniquement à l'impression (media="print").
+   ========================================================================= */
+
+@page {
+  size: A4 portrait;
+  margin: 7mm 10mm;
+}
+
+@media print {
+  :root {
+    /* Force un rendu clair et lisible à l'impression */
+    --bg: #ffffff;
+    --bg-2: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --border: #d5dbe8;
+    --border-2: #c2cadd;
+    --text: #10131c;
+    --text-soft: #2c3446;
+    --text-mute: #5a6478;
+    --accent: #1e5fbf;
+    --accent-2: #17489a;
+    --accent-3: #3555c4;
+    --accent-soft: #eef3fc;
+    --accent-glow: transparent;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html, body {
+    background: #fff !important;
+    color: #10131c !important;
+    font-size: 8.8pt;
+    line-height: 1.28;
+  }
+
+  /* --- Éléments masqués à l'impression --- */
+  .topbar,
+  .site-footer,
+  .to-top,
+  .bg-grid,
+  .bg-glow,
+  .hero-terminal-wrap,
+  #achievements,
+  .hero-status,
+  .exp-toggle {
+    display: none !important;
+  }
+
+  main { max-width: none; padding: 0; margin: 0; }
+  .section { margin: 1.5mm 0 0 !important; page-break-inside: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+
+  /* --- Mise en page globale : 2 colonnes --- */
+  #cv-body {
+    column-count: 2;
+    column-gap: 7mm;
+    column-fill: balance;
+  }
+
+  /* --- En-tête pleine largeur (hors colonnes) --- */
+  .hero {
+    display: flex !important;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6mm;
+    padding: 0 0 2mm !important;
+    border-bottom: 1.5pt solid var(--accent);
+    margin-bottom: 1.5mm;
+  }
+  .hero-intro { flex: 1; }
+  .hero h1 { font-size: 22pt !important; margin: 0 0 1mm !important; line-height: 1 !important; }
+  .hero h1 .accent { color: var(--accent) !important; -webkit-text-fill-color: var(--accent) !important; }
+  .hero-headline { font-size: 10.5pt !important; margin: 0 0 1mm !important; color: var(--accent) !important; font-weight: 600; }
+  .hero-sub { font-size: 8.5pt !important; margin: 0 0 1.5mm !important; }
+  .hero-cta { gap: 4pt !important; }
+  .chip-link {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 8pt 0 0 !important;
+    font-size: 8pt !important;
+    color: var(--text-soft) !important;
+  }
+  .hero-photo-wrap { display: block; }
+  .photo-card {
+    width: 26mm !important;
+    height: 26mm !important;
+    border-radius: 8px !important;
+    border: 1pt solid var(--border-2);
+  }
+  .photo-card::after { display: none; }
+  .photo-fallback { font-size: 30pt !important; color: var(--accent) !important; }
+
+  /* --- Titres de section --- */
+  .section-head { margin-bottom: 2mm !important; gap: 6pt; }
+  .section-title { font-size: 12pt !important; color: var(--accent) !important; }
+  .section-head .idx { color: var(--accent) !important; font-size: 8pt; }
+
+  /* Granularité fine pour un meilleur équilibrage des 2 colonnes :
+     on autorise la coupure entre rôles / groupes, mais on garde
+     chaque item atomique (une ligne d'expérience, une carte...). */
+  .role, .skill, .project, .edu, .lang-chip, .interest { page-break-inside: avoid; break-inside: avoid; }
+  .exp, .skill-group { page-break-inside: auto; break-inside: auto; }
+  .section-head, h3 { page-break-after: avoid; break-after: avoid; }
+
+  /* --- À propos : version condensée pour le PDF 1 page --- */
+  #about { break-inside: avoid; }
+  .about-text p { font-size: 8.6pt !important; margin: 0 0 1.2mm !important; }
+  .about-text p:first-child { font-size: 8.9pt !important; }
+  .about-text p:nth-child(n+3) { display: none; }  /* garde les 2 premiers paragraphes */
+  /* Les centres d'intérêt restent en ligne mais sont masqués sur le PDF formel */
+  .interests { display: none !important; }
+
+  /* --- Timeline / expériences --- */
+  .timeline { padding-left: 4mm !important; }
+  .timeline::before { left: 1mm !important; background: var(--border) !important; }
+  .exp {
+    border: none !important;
+    border-left: 1pt solid var(--border) !important;
+    border-radius: 0 !important;
+    padding: 0 0 2mm 3mm !important;
+    margin-bottom: 2.5mm !important;
+  }
+  .exp::before { left: -4.6mm !important; width: 6pt !important; height: 6pt !important; box-shadow: none !important; background: var(--accent) !important; border-color: var(--accent) !important; }
+  .exp-company { font-size: 10pt !important; }
+  .exp-meta { font-size: 7.5pt !important; }
+  .exp-duration { background: transparent !important; color: var(--text-mute) !important; padding: 0 !important; font-size: 7.5pt !important; }
+  .role { margin-top: 1.5mm !important; }
+  .role-title { font-size: 8.7pt !important; }
+  .role-period { font-size: 7.5pt !important; color: var(--accent) !important; }
+  .role ul { margin: 0.5mm 0 0 !important; padding-left: 3.5mm !important; }
+  .role li { font-size: 8.2pt !important; margin-bottom: 0.3mm !important; }
+  /* PDF condensé : au plus 3 puces par rôle */
+  .role li:nth-child(n+4) { display: none; }
+  /* Détails toujours ouverts en impression */
+  details.exp { display: block !important; }
+
+  /* --- Compétences --- */
+  .skills-grid { grid-template-columns: 1fr !important; gap: 2mm !important; }
+  .skill-group { border: none !important; padding: 0 !important; margin-bottom: 2mm; }
+  .skill-group h3 { font-size: 8pt !important; margin: 0 0 1mm !important; color: var(--accent) !important; }
+  .skill { margin-bottom: 0.9mm !important; }
+  .skill-label { font-size: 8pt !important; margin-bottom: 1pt !important; }
+  .skill-label .lvl { font-size: 7pt !important; }
+  .skill-bar { height: 4pt !important; border: none !important; background: #e6ebf5 !important; }
+  .skill-fill { background: var(--accent) !important; }
+  .skill-fill::after { display: none !important; }
+  .langs { gap: 4pt !important; margin-top: 2mm !important; }
+  .lang-chip { font-size: 7.5pt !important; padding: 2pt 7pt !important; border-color: var(--border) !important; }
+
+  /* --- Projets --- */
+  .projects-grid { grid-template-columns: 1fr !important; gap: 2mm !important; }
+  /* PDF condensé : garde les 2 projets principaux */
+  .projects-grid .project:nth-child(n+3) { display: none; }
+  .project { border: 1pt solid var(--border) !important; border-radius: 6px !important; padding: 2mm 3mm !important; }
+  .project-name { font-size: 9.5pt !important; }
+  .project-status { font-size: 6.5pt !important; padding: 1pt 5pt !important; }
+  .project-tagline { font-size: 7.5pt !important; margin-bottom: 1mm !important; }
+  .project-desc { font-size: 8pt !important; margin-bottom: 1.5mm !important; }
+  .project-tags { gap: 3pt !important; margin-bottom: 1.5mm !important; }
+  .tag { font-size: 6.5pt !important; padding: 1pt 4pt !important; }
+  .project-link { font-size: 7.5pt !important; }
+
+  /* --- Formation --- */
+  .edu-grid { gap: 2mm !important; }
+  .edu { border: 1pt solid var(--border) !important; border-radius: 6px !important; padding: 2mm 3mm !important; gap: 3mm !important; }
+  .edu.is-highlight { border-color: var(--accent) !important; }
+  .edu-badge { width: 8mm !important; height: 8mm !important; font-size: 9pt !important; border-radius: 5px; background: var(--accent-soft) !important; }
+  .edu-school { font-size: 8.5pt !important; color: var(--accent) !important; }
+  .edu-degree { font-size: 9pt !important; margin: 0 0 0.5mm !important; }
+  .edu-period { font-size: 7.5pt !important; }
+  .edu-desc { font-size: 7.8pt !important; margin-top: 1mm !important; }
+
+  a { color: var(--text-soft) !important; text-decoration: none !important; }
+}
