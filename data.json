@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 11,
+    "version": 12,
     "lastUpdated": "2026-07-23",
     "lang": "fr"
   },
@@ -163,7 +163,7 @@
     },
     {
       "school": "IRIS Sup'",
-      "degree": "Master 2 — Analyste en stratégie internationale, Défense, Sécurité et Gestion de crise",
+      "degree": "Master 2 - Analyste en stratégie internationale, Défense, Sécurité et Gestion de crise",
       "period": "2009 – 2011",
       "description": "Vice-Président de l'Association des Étudiants.",
       "link": "",
@@ -187,8 +187,7 @@
         "Python",
         "Streamlit",
         "Scikit-learn",
-        "TMDB API",
-        "OpenAI"
+        "TMDB API"
       ],
       "link": "https://github.com/Damdam86/Meetflix",
       "status": "done"
@@ -206,19 +205,6 @@
       ],
       "link": "https://github.com/Damdam86/WildTech",
       "status": "wip"
-    },
-    {
-      "name": "Ce CV en ligne",
-      "tagline": "CV interactif + admin GitHub API",
-      "description": "CV data-driven avec panneau d'administration écrivant directement dans le repo via l'API GitHub, et export PDF 1 page.",
-      "tags": [
-        "JavaScript",
-        "GitHub API",
-        "HTML/CSS",
-        "Claude Code"
-      ],
-      "link": "https://github.com/Damdam86/moncv.github.io",
-      "status": "done"
     }
   ],
   "skillGroups": [
