@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 10,
+    "version": 11,
     "lastUpdated": "2026-07-23",
     "lang": "fr"
   },
@@ -8,7 +8,7 @@
     "firstName": "Damien",
     "lastName": "COHEN",
     "headline": "Data Analyst · Spécialisé IA & Innovation",
-    "subheadline": "Ancien Directeur de la communication · Chef de projet innovation",
+    "subheadline": "Ancien Directeur de la communication · Projet innovation · Data · IA · Cyber",
     "location": "Grenoble, France",
     "photo": "assets/img/profile.jpg.jpg",
     "photoAlt": "Damien Cohen",
