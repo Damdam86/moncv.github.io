@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 1,
+    "version": 5,
     "lastUpdated": "2026-07-23",
     "lang": "fr"
   },
@@ -39,11 +39,22 @@
   "experiences": [
     {
       "company": "Minalogic",
-      "period": "2014 – 2024",
+      "period": "2014 – 2026",
       "duration": "10 ans",
       "location": "Grenoble",
-      "current": false,
+      "current": true,
       "roles": [
+        {
+          "title": "Data Analyst, Responsable parcours IA & Cyber",
+          "period": "Novembre 2025",
+          "bullets": [
+            "Analyse data pour le pôle",
+            "Création d'une plateforme et d'outils pour l'équipe du pôle",
+            "Scrapping, analyse data, LLM",
+            "Mise en place du parcours IA dans le cadre du projet européen Minasmart",
+            "Gestion du parcours Cyber dans le cadre du projet européen Minasmart"
+          ]
+        },
         {
           "title": "Directeur de la communication",
           "period": "Juil. 2022 – Juil. 2024",
@@ -172,7 +183,13 @@
       "name": "Meetflix",
       "tagline": "Système de recommandation de films",
       "description": "Système de recommandation de films basé sur du machine learning, avec interface interactive.",
-      "tags": ["Python", "Streamlit", "Scikit-learn", "TMDB API", "OpenAI"],
+      "tags": [
+        "Python",
+        "Streamlit",
+        "Scikit-learn",
+        "TMDB API",
+        "OpenAI"
+      ],
       "link": "https://github.com/Damdam86/Meetflix",
       "status": "done"
     },
@@ -180,7 +197,13 @@
       "name": "StarHub / WildTech",
       "tagline": "Annuaire des startups françaises",
       "description": "Base de données de startups françaises avec pipeline ETL complet, enrichissement IA et visualisation interactive.",
-      "tags": ["Prefect", "Selenium", "AWS S3", "PostgreSQL", "Dash"],
+      "tags": [
+        "Prefect",
+        "Selenium",
+        "AWS S3",
+        "PostgreSQL",
+        "Dash"
+      ],
       "link": "https://github.com/Damdam86/WildTech",
       "status": "wip"
     },
@@ -188,7 +211,12 @@
       "name": "Ce CV en ligne",
       "tagline": "CV interactif + admin GitHub API",
       "description": "CV data-driven avec panneau d'administration écrivant directement dans le repo via l'API GitHub, et export PDF 1 page.",
-      "tags": ["JavaScript", "GitHub API", "HTML/CSS", "Claude Code"],
+      "tags": [
+        "JavaScript",
+        "GitHub API",
+        "HTML/CSS",
+        "Claude Code"
+      ],
       "link": "https://github.com/Damdam86/moncv.github.io",
       "status": "done"
     }
@@ -197,50 +225,136 @@
     {
       "category": "Data & IA",
       "skills": [
-        { "name": "Python", "level": 80 },
-        { "name": "SQL", "level": 75 },
-        { "name": "Pandas / NumPy", "level": 80 },
-        { "name": "Scikit-learn", "level": 65 },
-        { "name": "Dataviz (Plotly, Seaborn)", "level": 75 }
+        {
+          "name": "Python",
+          "level": 80
+        },
+        {
+          "name": "SQL",
+          "level": 75
+        },
+        {
+          "name": "Pandas / NumPy",
+          "level": 80
+        },
+        {
+          "name": "Scikit-learn",
+          "level": 65
+        },
+        {
+          "name": "Dataviz (Plotly, Seaborn)",
+          "level": 75
+        }
       ]
     },
     {
       "category": "Outils & Pipelines",
       "skills": [
-        { "name": "Streamlit / Dash", "level": 75 },
-        { "name": "Prefect (ETL)", "level": 60 },
-        { "name": "PostgreSQL", "level": 65 },
-        { "name": "Selenium / Scraping", "level": 65 },
-        { "name": "AWS S3", "level": 55 }
+        {
+          "name": "Streamlit / Dash",
+          "level": 75
+        },
+        {
+          "name": "Prefect (ETL)",
+          "level": 60
+        },
+        {
+          "name": "PostgreSQL",
+          "level": 65
+        },
+        {
+          "name": "Selenium / Scraping",
+          "level": 65
+        },
+        {
+          "name": "AWS S3",
+          "level": 55
+        }
       ]
     },
     {
       "category": "Projets & Communication",
       "skills": [
-        { "name": "Gestion de projet", "level": 90 },
-        { "name": "Communication digitale", "level": 90 },
-        { "name": "Innovation & veille tech", "level": 90 },
-        { "name": "Relations publiques", "level": 85 }
+        {
+          "name": "Gestion de projet",
+          "level": 90
+        },
+        {
+          "name": "Communication digitale",
+          "level": 90
+        },
+        {
+          "name": "Innovation & veille tech",
+          "level": 90
+        },
+        {
+          "name": "Relations publiques",
+          "level": 85
+        }
       ]
     }
   ],
   "achievements": [
-    { "icon": "🎰", "title": "8× CES Las Vegas", "detail": "8 éditions du plus grand salon tech mondial" },
-    { "icon": "🏢", "title": "400+ entreprises", "detail": "accompagnées via EASYTECH / EASYINDUS" },
-    { "icon": "💶", "title": "Fonds de 6 M€", "detail": "gestion d'un dispositif d'innovation" },
-    { "icon": "🌍", "title": "International", "detail": "Ambassade de France au Canada, salons à l'étranger" },
-    { "icon": "🚀", "title": "Reconversion Data", "detail": "de la com' à la data science en 2025" }
+    {
+      "icon": "🎰",
+      "title": "8× CES Las Vegas",
+      "detail": "8 éditions du plus grand salon tech mondial"
+    },
+    {
+      "icon": "🏢",
+      "title": "400+ entreprises",
+      "detail": "accompagnées via EASYTECH / EASYINDUS"
+    },
+    {
+      "icon": "💶",
+      "title": "Fonds de 6 M€",
+      "detail": "gestion d'un dispositif d'innovation"
+    },
+    {
+      "icon": "🌍",
+      "title": "International",
+      "detail": "Ambassade de France au Canada, salons à l'étranger"
+    },
+    {
+      "icon": "🚀",
+      "title": "Reconversion Data",
+      "detail": "de la com' à la data science en 2025"
+    }
   ],
   "interests": [
-    { "icon": "🕹️", "label": "Jeux rétro & de gestion" },
-    { "icon": "🏙️", "label": "City builders" },
-    { "icon": "🎸", "label": "Nickelback" },
-    { "icon": "🌌", "label": "Stargate" },
-    { "icon": "📱", "label": "Dernières innovations tech" },
-    { "icon": "🤖", "label": "IA & data" }
+    {
+      "icon": "🕹️",
+      "label": "Jeux rétro & de gestion"
+    },
+    {
+      "icon": "🏙️",
+      "label": "City builders"
+    },
+    {
+      "icon": "🎸",
+      "label": "Nickelback"
+    },
+    {
+      "icon": "🌌",
+      "label": "Stargate"
+    },
+    {
+      "icon": "📱",
+      "label": "Dernières innovations tech"
+    },
+    {
+      "icon": "🤖",
+      "label": "IA & data"
+    }
   ],
   "languages": [
-    { "name": "Français", "level": "Langue maternelle" },
-    { "name": "Anglais", "level": "Professionnel" }
+    {
+      "name": "Français",
+      "level": "Langue maternelle"
+    },
+    {
+      "name": "Anglais",
+      "level": "Professionnel"
+    }
   ]
 }
