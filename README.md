@@ -11,11 +11,12 @@ CV interactif, moderne et responsive, avec **panneau d'administration** (éditio
 
 ## ✨ Fonctionnalités
 
+- **Bilingue FR / EN** — sélecteur de langue dans l'en-tête ; les textes traduisibles sont stockés en `{ "fr": …, "en": … }` dans `data.json`.
 - **Contenu piloté par `data.json`** — une seule source de vérité, aucun HTML à éditer à la main.
 - **Rendu dynamique** en JavaScript pur (aucun framework, aucune étape de build).
 - **Dark / light mode** mémorisé, animations discrètes (terminal, stat bars, reveal au scroll).
-- **Panneau admin** (`admin.html`) : connexion par jeton GitHub, formulaires d'édition pour chaque section, sauvegarde directe dans le dépôt via l'API GitHub.
-- **Export PDF 1 page A4** via le bouton _PDF_ (feuille de style `@media print` dédiée, mise en page 2 colonnes condensée et compatible ATS).
+- **Panneau admin** (`admin.html`) : connexion par jeton GitHub, édition **FR + EN côte à côte** pour chaque section, sauvegarde directe dans le dépôt via l'API GitHub.
+- **Export PDF 1 page A4** via le bouton _PDF_ (feuille `@media print` dédiée, 2 colonnes, ATS-friendly) — avec **auto-ajustement** : si le contenu grossit, un léger zoom garantit qu'il tient toujours sur une seule page.
 - **100 % responsive**, mobile-first.
 
 ---

@@ -31,13 +31,17 @@
       <span class="brand-text">Damien Cohen<span class="brand-caret">_</span></span>
     </a>
     <nav class="topnav" aria-label="Navigation principale">
-      <a href="#about">Profil</a>
-      <a href="#experience">Parcours</a>
-      <a href="#skills">Compétences</a>
-      <a href="#projects">Projets</a>
-      <a href="#education">Formation</a>
+      <a href="#about" data-i18n="nav.about">Profil</a>
+      <a href="#experience" data-i18n="nav.experience">Parcours</a>
+      <a href="#skills" data-i18n="nav.skills">Compétences</a>
+      <a href="#projects" data-i18n="nav.projects">Projets</a>
+      <a href="#education" data-i18n="nav.education">Formation</a>
     </nav>
     <div class="topbar-actions">
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Langue / Language">
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
       <button id="print-btn" class="btn btn-primary" type="button" title="Exporter en PDF (1 page)">
         <span aria-hidden="true">⤓</span> PDF
       </button>
@@ -58,9 +62,9 @@
 
   <footer class="site-footer">
     <p>
-      <span class="mono">&lt;/&gt;</span> Conçu et codé avec
+      <span class="mono">&lt;/&gt;</span> <span data-i18n="footerMade">Conçu et codé avec</span>
       <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>
-      · <a href="admin.html" class="admin-link">Espace admin</a>
+      · <a href="admin.html" class="admin-link" data-i18n="footerAdmin">Espace admin</a>
     </p>
     <p class="footer-meta mono" id="footer-meta"></p>
   </footer>

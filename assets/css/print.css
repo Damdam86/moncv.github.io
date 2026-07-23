@@ -39,8 +39,8 @@
   html, body {
     background: #fff !important;
     color: #10131c !important;
-    font-size: 8.8pt;
-    line-height: 1.28;
+    font-size: 8.55pt;
+    line-height: 1.26;
   }
 
   /* --- Éléments masqués à l'impression --- */
@@ -57,6 +57,8 @@
   }
 
   main { max-width: none; padding: 0; margin: 0; }
+  /* Zoom d'ajustement « toujours 1 page » calculé par app.js avant impression */
+  #cv-root { zoom: var(--print-zoom, 1); }
   .section { margin: 1.5mm 0 0 !important; page-break-inside: auto; }
   .reveal { opacity: 1 !important; transform: none !important; }
 
@@ -117,7 +119,7 @@
   #about { break-inside: avoid; }
   .about-text p { font-size: 8.6pt !important; margin: 0 0 1.2mm !important; }
   .about-text p:first-child { font-size: 8.9pt !important; }
-  .about-text p:nth-child(n+3) { display: none; }  /* garde les 2 premiers paragraphes */
+  .about-text p:nth-child(n+2) { display: none; }  /* garde le 1er paragraphe (PDF condensé) */
   /* Les centres d'intérêt restent en ligne mais sont masqués sur le PDF formel */
   .interests { display: none !important; }
 
@@ -140,8 +142,8 @@
   .role-period { font-size: 7.5pt !important; color: var(--accent) !important; }
   .role ul { margin: 0.5mm 0 0 !important; padding-left: 3.5mm !important; }
   .role li { font-size: 8.2pt !important; margin-bottom: 0.3mm !important; }
-  /* PDF condensé : au plus 3 puces par rôle */
-  .role li:nth-child(n+4) { display: none; }
+  /* PDF condensé : au plus 2 puces par rôle */
+  .role li:nth-child(n+3) { display: none; }
   /* Détails toujours ouverts en impression */
   details.exp { display: block !important; }
 

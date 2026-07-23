@@ -23,9 +23,31 @@
     data: null,
   };
 
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  // localStorage sécurisé (n'interrompt jamais le flux si quota/accès bloqué)
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { console.warn("localStorage:", e && e.message); } }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  // Normalise une valeur en objet bilingue {fr,en}
+  function toI18n(v) {
+    if (v && typeof v === "object" && !Array.isArray(v)) return { fr: v.fr || "", en: v.en || "" };
+    const s = v == null ? "" : String(v);
+    return { fr: s, en: "" };
+  }
+  // Affichage court d'une valeur (bilingue ou non) pour les titres de cartes
+  function disp(v) {
+    if (v && typeof v === "object" && !Array.isArray(v)) return v.fr || v.en || "";
+    return v == null ? "" : String(v);
+  }
+
   /* ---------- Thème ---------- */
   (function initTheme() {
-    const stored = localStorage.getItem("cv-theme");
+    const stored = lsGet("cv-theme");
     const theme = stored || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     document.documentElement.setAttribute("data-theme", theme);
     const icon = $(".theme-icon-dark");
@@ -33,7 +55,7 @@
     $("#theme-toggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("cv-theme", next);
+      lsSet("cv-theme", next);
       if (icon) icon.textContent = next === "dark" ? "◐" : "◑";
     });
   })();
@@ -118,7 +140,7 @@
      CONNEXION
      ======================================================================= */
   function prefillLogin() {
-    const saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    const saved = JSON.parse(lsGet(LS_KEY) || "null");
     const det = detectRepo();
     $("#owner-input").value = (saved && saved.owner) || det.owner;
     $("#repo-input").value = (saved && saved.repo) || det.repo;
@@ -155,12 +177,12 @@
       await loadData();
 
       if ($("#remember-input").checked) {
-        localStorage.setItem(LS_KEY, JSON.stringify({
+        lsSet(LS_KEY, JSON.stringify({
           token: state.token, owner: state.owner, repo: state.repo,
           branch: state.branch, path: state.path,
         }));
       } else {
-        localStorage.removeItem(LS_KEY);
+        lsRemove(LS_KEY);
       }
 
       showEditor();
@@ -182,7 +204,7 @@
   }
 
   function logout() {
-    localStorage.removeItem(LS_KEY);
+    lsRemove(LS_KEY);
     state.token = "";
     state.data = null;
     $("#editor-view").hidden = true;
@@ -291,6 +313,56 @@
     ]);
   }
 
+  // Champ bilingue {fr,en} — deux entrées FR / EN liées à obj[key]
+  function i18nField(label, obj, key, opt = {}) {
+    const cur = toI18n(obj[key]);
+    obj[key] = cur;
+    const makeInput = (lk) => {
+      const input = opt.textarea
+        ? el("textarea", { rows: opt.rows || 2, spellcheck: "false", placeholder: opt.placeholder || "" })
+        : el("input", { type: "text", placeholder: opt.placeholder || "" });
+      input.value = cur[lk] || "";
+      input.addEventListener("input", () => { cur[lk] = input.value; onModelChange(); });
+      return el("div", { class: "i18n-input" }, [el("span", { class: "lang-tag " + lk }, lk.toUpperCase()), input]);
+    };
+    return el("div", { class: "field" }, [
+      label ? el("span", { class: "field-label" }, label) : null,
+      el("div", { class: opt.textarea ? "i18n-stack" : "i18n-grid" }, [makeInput("fr"), makeInput("en")]),
+      opt.hint ? el("span", { class: "field-hint", html: opt.hint }) : null,
+    ]);
+  }
+
+  // Tableau de valeurs bilingues (obj[key] = [{fr,en}, ...])
+  function i18nArray(obj, key, opt = {}) {
+    if (!Array.isArray(obj[key])) obj[key] = [];
+    const arr = obj[key];
+    arr.forEach((v, i) => { arr[i] = toI18n(v); });
+    const list = el("div", { class: "sub-list" });
+    function draw() {
+      list.innerHTML = "";
+      arr.forEach((item, i) => {
+        const mk = (lk) => {
+          const input = opt.textarea
+            ? el("textarea", { rows: 2, spellcheck: "false" })
+            : el("input", { type: "text", placeholder: opt.placeholder || "" });
+          input.value = item[lk] || "";
+          input.addEventListener("input", () => { item[lk] = input.value; onModelChange(); });
+          return el("div", { class: "i18n-input" }, [el("span", { class: "lang-tag " + lk }, lk.toUpperCase()), input]);
+        };
+        const del = el("button", { class: "mini-btn danger", type: "button", title: "Supprimer",
+          onclick: () => { arr.splice(i, 1); draw(); onModelChange(); } }, "✕");
+        list.appendChild(el("div", { class: "i18n-row" }, [
+          el("div", { class: opt.textarea ? "i18n-stack" : "i18n-grid", style: "flex:1" }, [mk("fr"), mk("en")]),
+          del,
+        ]));
+      });
+      list.appendChild(el("button", { class: "add-btn", type: "button",
+        onclick: () => { arr.push({ fr: "", en: "" }); draw(); onModelChange(); } }, "+ " + (opt.addLabel || "Ajouter")));
+    }
+    draw();
+    return el("div", { class: "field" }, [opt.label ? el("span", { class: "field-label" }, opt.label) : null, list]);
+  }
+
   // Liste d'objets répétables avec add / remove / déplacement
   function objectList(arr, opt) {
     const wrap = el("div");
@@ -357,8 +429,8 @@
         textField("Prénom", p, "firstName"),
         textField("Nom", p, "lastName"),
       ]),
-      textField("Titre principal", p, "headline", { placeholder: "Data Analyst · …" }),
-      textField("Sous-titre", p, "subheadline"),
+      i18nField("Titre principal", p, "headline", { placeholder: "Data Analyst · …" }),
+      i18nField("Sous-titre", p, "subheadline"),
       el("div", { class: "grid-2" }, [
         textField("Localisation", p, "location"),
         textField("Photo (chemin ou URL)", p, "photo", { hint: "Ex&nbsp;: assets/img/profile.jpg" }),
@@ -366,9 +438,9 @@
       textField("Texte alternatif photo", p, "photoAlt"),
       el("div", { class: "grid-2" }, [
         checkboxField("Afficher le badge « disponible »", p, "available"),
-        textField("Libellé de disponibilité", p, "availableLabel"),
+        i18nField("Libellé de disponibilité", p, "availableLabel"),
       ]),
-      stringArray(p, "terminalLines", { label: "Lignes du terminal (animation d'accueil)", addLabel: "une ligne" }),
+      i18nArray(p, "terminalLines", { label: "Lignes du terminal (animation d'accueil)", addLabel: "une ligne" }),
     ])));
 
     // 2. Contact
@@ -384,7 +456,7 @@
     const a = d.about;
     root.appendChild(section("about", "📝 À propos", "Section « whoami ».", el("div", { class: "grid-1" }, [
       textField("Titre de section", a, "title", { placeholder: "whoami" }),
-      stringArray(a, "paragraphs", { label: "Paragraphes", textarea: true, addLabel: "un paragraphe" }),
+      i18nArray(a, "paragraphs", { label: "Paragraphes", textarea: true, addLabel: "un paragraphe" }),
     ])));
 
     // 4. Expériences
@@ -392,17 +464,15 @@
       "Chaque expérience peut contenir plusieurs postes, avec des puces.",
       objectList(d.experiences, {
         addLabel: "une expérience",
-        title: (it) => it.company || "Nouvelle expérience",
-        newItem: () => ({ company: "", period: "", duration: "", location: "", current: false, roles: [] }),
+        title: (it) => disp(it.company) || "Nouvelle expérience",
+        newItem: () => ({ company: "", period: { fr: "", en: "" }, duration: { fr: "", en: "" }, location: "", current: false, roles: [] }),
         body: (it) => el("div", { class: "grid-1" }, [
           el("div", { class: "grid-2" }, [
             textField("Entreprise", it, "company"),
-            textField("Période", it, "period", { placeholder: "2014 – 2024" }),
-          ]),
-          el("div", { class: "grid-2" }, [
-            textField("Durée", it, "duration", { placeholder: "10 ans" }),
             textField("Lieu", it, "location"),
           ]),
+          i18nField("Période", it, "period", { placeholder: "2014 – 2024" }),
+          i18nField("Durée", it, "duration", { placeholder: "10 ans / 10 yrs" }),
           checkboxField("Poste actuel (mise en avant)", it, "current"),
           rolesEditor(it),
         ]),
@@ -413,18 +483,16 @@
     root.appendChild(section("education", "🎓 Formation", "Diplômes et formations.",
       objectList(d.education, {
         addLabel: "une formation",
-        title: (it) => it.school || "Nouvelle formation",
-        newItem: () => ({ school: "", degree: "", period: "", description: "", link: "", highlight: false }),
+        title: (it) => disp(it.school) || "Nouvelle formation",
+        newItem: () => ({ school: "", degree: { fr: "", en: "" }, period: { fr: "", en: "" }, description: { fr: "", en: "" }, link: "", highlight: false }),
         body: (it) => el("div", { class: "grid-1" }, [
           el("div", { class: "grid-2" }, [
             textField("École / Établissement", it, "school"),
-            textField("Diplôme", it, "degree"),
-          ]),
-          el("div", { class: "grid-2" }, [
-            textField("Période", it, "period"),
             textField("Lien (URL)", it, "link"),
           ]),
-          textField("Description", it, "description", { textarea: true }),
+          i18nField("Diplôme", it, "degree"),
+          i18nField("Période", it, "period"),
+          i18nField("Description", it, "description", { textarea: true }),
           checkboxField("Mettre en avant", it, "highlight"),
         ]),
       })
@@ -434,8 +502,8 @@
     root.appendChild(section("projects", "🚀 Projets", "Projets mis en avant.",
       objectList(d.projects, {
         addLabel: "un projet",
-        title: (it) => it.name || "Nouveau projet",
-        newItem: () => ({ name: "", tagline: "", description: "", tags: [], link: "", status: "done" }),
+        title: (it) => disp(it.name) || "Nouveau projet",
+        newItem: () => ({ name: "", tagline: { fr: "", en: "" }, description: { fr: "", en: "" }, tags: [], link: "", status: "done" }),
         body: (it) => el("div", { class: "grid-1" }, [
           el("div", { class: "grid-2" }, [
             textField("Nom", it, "name"),
@@ -444,8 +512,8 @@
               { value: "wip", label: "En cours" },
             ]),
           ]),
-          textField("Accroche", it, "tagline"),
-          textField("Description", it, "description", { textarea: true }),
+          i18nField("Accroche", it, "tagline"),
+          i18nField("Description", it, "description", { textarea: true }),
           textField("Lien (URL)", it, "link"),
           stringArray(it, "tags", { label: "Technologies / tags", addLabel: "un tag", placeholder: "Python" }),
         ]),
@@ -456,20 +524,20 @@
     root.appendChild(section("skills", "📊 Compétences", "Groupes de compétences avec niveaux (0-100).",
       objectList(d.skillGroups, {
         addLabel: "un groupe",
-        title: (it) => it.category || "Nouveau groupe",
-        newItem: () => ({ category: "", skills: [] }),
+        title: (it) => disp(it.category) || "Nouveau groupe",
+        newItem: () => ({ category: { fr: "", en: "" }, skills: [] }),
         body: (it) => {
           if (!Array.isArray(it.skills)) it.skills = [];
           return el("div", { class: "grid-1" }, [
-            textField("Nom du groupe", it, "category"),
+            i18nField("Nom du groupe", it, "category"),
             el("div", { class: "roles-block" }, [
               el("div", { class: "roles-label" }, "Compétences"),
               objectList(it.skills, {
                 addLabel: "une compétence",
-                title: (s) => s.name || "Compétence",
+                title: (s) => disp(s.name) || "Compétence",
                 newItem: () => ({ name: "", level: 70 }),
-                body: (s) => el("div", { class: "grid-2" }, [
-                  textField("Nom", s, "name"),
+                body: (s) => el("div", { class: "grid-1" }, [
+                  i18nField("Nom", s, "name", { hint: "Laisse EN vide si identique (ex. Python)." }),
                   numberField("Niveau (%)", s, "level"),
                 ]),
               }),
@@ -483,14 +551,12 @@
     root.appendChild(section("achievements", "🏆 Faits marquants", "Badges « achievements ».",
       objectList(d.achievements, {
         addLabel: "un fait marquant",
-        title: (it) => it.title || "Nouveau",
-        newItem: () => ({ icon: "⭐", title: "", detail: "" }),
+        title: (it) => disp(it.title) || "Nouveau",
+        newItem: () => ({ icon: "⭐", title: { fr: "", en: "" }, detail: { fr: "", en: "" } }),
         body: (it) => el("div", { class: "grid-1" }, [
-          el("div", { class: "grid-2" }, [
-            textField("Icône (emoji)", it, "icon"),
-            textField("Titre", it, "title"),
-          ]),
-          textField("Détail", it, "detail"),
+          textField("Icône (emoji)", it, "icon"),
+          i18nField("Titre", it, "title"),
+          i18nField("Détail", it, "detail"),
         ]),
       })
     ));
@@ -499,11 +565,11 @@
     root.appendChild(section("interests", "🎮 Centres d'intérêt", "Affichés en ligne (masqués sur le PDF).",
       objectList(d.interests, {
         addLabel: "un centre d'intérêt",
-        title: (it) => it.label || "Nouveau",
-        newItem: () => ({ icon: "✨", label: "" }),
-        body: (it) => el("div", { class: "grid-2" }, [
+        title: (it) => disp(it.label) || "Nouveau",
+        newItem: () => ({ icon: "✨", label: { fr: "", en: "" } }),
+        body: (it) => el("div", { class: "grid-1" }, [
           textField("Icône (emoji)", it, "icon"),
-          textField("Libellé", it, "label"),
+          i18nField("Libellé", it, "label"),
         ]),
       })
     ));
@@ -512,11 +578,11 @@
     root.appendChild(section("languages", "🌍 Langues", "",
       objectList(d.languages, {
         addLabel: "une langue",
-        title: (it) => it.name || "Langue",
-        newItem: () => ({ name: "", level: "" }),
+        title: (it) => disp(it.name) || "Langue",
+        newItem: () => ({ name: { fr: "", en: "" }, level: { fr: "", en: "" } }),
         body: (it) => el("div", { class: "grid-2" }, [
-          textField("Langue", it, "name"),
-          textField("Niveau", it, "level", { placeholder: "Professionnel" }),
+          i18nField("Langue", it, "name"),
+          i18nField("Niveau", it, "level", { placeholder: "Professionnel" }),
         ]),
       })
     ));
@@ -530,14 +596,12 @@
       el("div", { class: "roles-label" }, "Postes"),
       objectList(exp.roles, {
         addLabel: "un poste",
-        title: (r) => r.title || "Poste",
-        newItem: () => ({ title: "", period: "", bullets: [] }),
+        title: (r) => disp(r.title) || "Poste",
+        newItem: () => ({ title: { fr: "", en: "" }, period: { fr: "", en: "" }, bullets: [] }),
         body: (r) => el("div", { class: "grid-1" }, [
-          el("div", { class: "grid-2" }, [
-            textField("Intitulé", r, "title"),
-            textField("Période", r, "period"),
-          ]),
-          stringArray(r, "bullets", { label: "Missions / réalisations", textarea: false, addLabel: "une puce" }),
+          i18nField("Intitulé", r, "title"),
+          i18nField("Période", r, "period"),
+          i18nArray(r, "bullets", { label: "Missions / réalisations", addLabel: "une puce" }),
         ]),
       }),
     ]);
@@ -610,8 +674,17 @@
       status.innerHTML = "✅ Enregistré ! Le site se mettra à jour dans une minute."
         + (url ? ` <a href="${url}" target="_blank" rel="noopener">Voir le commit ↗</a>` : "");
     } catch (e) {
+      // La sauvegarde a échoué : on annule le bump de version en mémoire
+      if (state.data && state.data.meta) state.data.meta.version = (Number(state.data.meta.version) || 1) - 1;
       status.className = "save-status err";
-      if (e.status === 409) {
+      if (e.status === 403) {
+        status.innerHTML =
+          "🚫 <strong>Écriture refusée (403).</strong> Ton jeton peut <em>lire</em> mais pas <em>écrire</em> ce dépôt.<br>"
+          + "Il lui manque la permission <strong>Contents → Read and write</strong> (elle est probablement sur « Read-only »).<br>"
+          + "→ <a href=\"https://github.com/settings/personal-access-tokens\" target=\"_blank\" rel=\"noopener\">Édite ton jeton</a>, "
+          + "mets <strong>Repository permissions → Contents → Read and write</strong>, enregistre, puis reconnecte-toi."
+          + "<br><span style=\"opacity:.7\">Message GitHub : " + escapeHtml(e.message) + "</span>";
+      } else if (e.status === 409) {
         status.textContent = "⚠️ Conflit : le fichier a changé entre-temps. Recharge la page pour repartir de la dernière version.";
       } else {
         status.textContent = "❌ Échec : " + e.message;
