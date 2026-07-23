@@ -1,24 +1,34 @@
 {
   "meta": {
-    "version": 12,
+    "version": 13,
     "lastUpdated": "2026-07-23",
-    "lang": "fr"
+    "lang": "fr",
+    "langs": ["fr", "en"]
   },
   "profile": {
     "firstName": "Damien",
     "lastName": "COHEN",
-    "headline": "Data Analyst · Spécialisé IA & Innovation",
-    "subheadline": "Ancien Directeur de la communication · Projet innovation · Data · IA · Cyber",
+    "headline": {
+      "fr": "Data Analyst · Spécialisé IA & Innovation",
+      "en": "Data Analyst · AI & Innovation Specialist"
+    },
+    "subheadline": {
+      "fr": "Ancien Directeur de la communication · Projet innovation · Data · IA · Cyber",
+      "en": "Former Communications Director · Innovation · Data · AI · Cyber"
+    },
     "location": "Grenoble, France",
     "photo": "assets/img/profile.jpg.jpg",
     "photoAlt": "Damien Cohen",
     "available": false,
-    "availableLabel": "Innovation / Data / IA",
+    "availableLabel": {
+      "fr": "Innovation / Data / IA",
+      "en": "Innovation / Data / AI"
+    },
     "terminalLines": [
-      "Data Analyst orienté IA",
-      "10+ ans en projets d'innovation",
-      "8× au CES de Las Vegas",
-      "Curieux, autonome, geek assumé"
+      { "fr": "Data Analyst orienté IA", "en": "AI-focused Data Analyst" },
+      { "fr": "10+ ans en projets d'innovation", "en": "10+ years in innovation projects" },
+      { "fr": "8× au CES de Las Vegas", "en": "8× at CES Las Vegas" },
+      { "fr": "Curieux, autonome, geek assumé", "en": "Curious, self-driven, proud geek" }
     ]
   },
   "contact": {
@@ -30,123 +40,138 @@
   "about": {
     "title": "whoami",
     "paragraphs": [
-      "Fort de plus de dix ans d'expérience en communication digitale et en pilotage de projets d'innovation, j'ai évolué dans des contextes exigeants : Direction Générale de l'Armement, Ambassade de France au Canada, ou encore le programme Easytech de l'IRT Nanoelec, soutenu par la Région Auvergne-Rhône-Alpes.",
-      "J'ai représenté ces structures sur de nombreux salons en France et à l'étranger (CES de Las Vegas — 8 éditions —, SIDO à Lyon, etc.), en accompagnant des entreprises dans leurs démarches de financement, d'innovation et d'implantation.",
-      "Passionné par les nouvelles technologies, j'ai accompagné des centaines de projets en collaboration étroite avec des laboratoires de recherche et des entreprises innovantes. Je maîtrise les règles de sécurité et de confidentialité et possède une solide formation en stratégie internationale, défense et gestion de crise (Master IRIS, Licence en sciences politiques).",
-      "Aujourd'hui Data Analyst spécialisé dans le développement en IA, je combine cette culture de l'innovation avec des compétences techniques en analyse de données, pipelines et modélisation. Sociable, diplomate, agile et curieux, j'aime apprendre et relever de nouveaux défis."
+      {
+        "fr": "Fort de plus de dix ans d'expérience en communication digitale et en pilotage de projets d'innovation, j'ai évolué dans des contextes exigeants : Direction Générale de l'Armement, Ambassade de France au Canada, ou encore le programme Easytech de l'IRT Nanoelec, soutenu par la Région Auvergne-Rhône-Alpes.",
+        "en": "With over ten years of experience in digital communication and innovation project management, I have worked in demanding environments: the French Defence Procurement Agency (DGA), the French Embassy in Canada, and the Easytech programme of IRT Nanoelec, backed by the Auvergne-Rhône-Alpes Region."
+      },
+      {
+        "fr": "J'ai représenté ces structures sur de nombreux salons en France et à l'étranger (CES de Las Vegas — 8 éditions —, SIDO à Lyon, etc.), en accompagnant des entreprises dans leurs démarches de financement, d'innovation et d'implantation.",
+        "en": "I represented these organisations at many trade shows in France and abroad (CES Las Vegas — 8 editions —, SIDO in Lyon, etc.), supporting companies in their funding, innovation and market-entry efforts."
+      },
+      {
+        "fr": "Passionné par les nouvelles technologies, j'ai accompagné des centaines de projets en collaboration étroite avec des laboratoires de recherche et des entreprises innovantes. Je maîtrise les règles de sécurité et de confidentialité et possède une solide formation en stratégie internationale, défense et gestion de crise (Master IRIS, Licence en sciences politiques).",
+        "en": "Passionate about new technologies, I have supported hundreds of projects in close collaboration with research laboratories and innovative companies. I am well-versed in security and confidentiality rules and hold solid training in international strategy, defence and crisis management (IRIS Master's degree, Bachelor's in political science)."
+      },
+      {
+        "fr": "Aujourd'hui Data Analyst spécialisé dans le développement en IA, je combine cette culture de l'innovation avec des compétences techniques en analyse de données, pipelines et modélisation. Sociable, diplomate, agile et curieux, j'aime apprendre et relever de nouveaux défis.",
+        "en": "Today a Data Analyst specialised in AI development, I combine this culture of innovation with technical skills in data analysis, pipelines and modelling. Sociable, diplomatic, agile and curious, I love learning and taking on new challenges."
+      }
     ]
   },
   "experiences": [
     {
       "company": "Minalogic",
       "period": "2014 – 2026",
-      "duration": "12 ans",
+      "duration": { "fr": "12 ans", "en": "12 yrs" },
       "location": "Grenoble",
       "current": true,
       "roles": [
         {
-          "title": "Data Analyst, Responsable parcours IA & Cyber",
-          "period": "Novembre 2025",
+          "title": {
+            "fr": "Data Analyst, Responsable parcours IA & Cyber",
+            "en": "Data Analyst, AI & Cyber Track Lead"
+          },
+          "period": { "fr": "Novembre 2025", "en": "November 2025" },
           "bullets": [
-            "Analyse data pour le pôle",
-            "Création d'une plateforme et d'outils pour l'équipe du pôle",
-            "Scrapping, analyse data, LLM",
-            "Mise en place du parcours IA dans le cadre du projet européen Minasmart",
-            "Gestion du parcours Cyber dans le cadre du projet européen Minasmart"
+            { "fr": "Analyse data pour le pôle", "en": "Data analysis for the cluster" },
+            { "fr": "Création d'une plateforme et d'outils pour l'équipe du pôle", "en": "Building a platform and tools for the cluster team" },
+            { "fr": "Scrapping, analyse data, LLM", "en": "Scraping, data analysis, LLMs" },
+            { "fr": "Mise en place du parcours IA dans le cadre du projet européen Minasmart", "en": "Launching the AI track as part of the European Minasmart project" },
+            { "fr": "Gestion du parcours Cyber dans le cadre du projet européen Minasmart", "en": "Managing the Cyber track as part of the European Minasmart project" }
           ]
         },
         {
-          "title": "Directeur de la communication",
-          "period": "Juil. 2022 – Juil. 2024",
+          "title": { "fr": "Directeur de la communication", "en": "Communications Director" },
+          "period": { "fr": "Juil. 2022 – Juil. 2024", "en": "Jul. 2022 – Jul. 2024" },
           "bullets": [
-            "Stratégie et pilotage de la communication",
-            "Gestion des réseaux sociaux et création de contenu digital",
-            "Reporting et analyse des retombées médiatiques"
+            { "fr": "Stratégie et pilotage de la communication", "en": "Communication strategy and management" },
+            { "fr": "Gestion des réseaux sociaux et création de contenu digital", "en": "Social media management and digital content creation" },
+            { "fr": "Reporting et analyse des retombées médiatiques", "en": "Reporting and media coverage analysis" }
           ]
         },
         {
-          "title": "Responsable Animation Réseau",
-          "period": "Févr. 2021 – Juil. 2022",
+          "title": { "fr": "Responsable Animation Réseau", "en": "Network Engagement Manager" },
+          "period": { "fr": "Févr. 2021 – Juil. 2022", "en": "Feb. 2021 – Jul. 2022" },
           "bullets": [
-            "Animation et modération de communautés",
-            "Lancement et développement d'une plateforme dédiée"
+            { "fr": "Animation et modération de communautés", "en": "Community engagement and moderation" },
+            { "fr": "Lancement et développement d'une plateforme dédiée", "en": "Launch and growth of a dedicated platform" }
           ]
         },
         {
-          "title": "Responsable programme EASYTECH / EASYINDUS",
-          "period": "Août 2014 – Févr. 2021",
+          "title": { "fr": "Responsable programme EASYTECH / EASYINDUS", "en": "EASYTECH / EASYINDUS Programme Manager" },
+          "period": { "fr": "Août 2014 – Févr. 2021", "en": "Aug. 2014 – Feb. 2021" },
           "bullets": [
-            "Management du dispositif pour plus de 400 entreprises accompagnées",
-            "Coordination avec partenaires et laboratoires, gestion d'un fonds de plus de 6 M€",
-            "Création d'outils de communication et représentation sur salons internationaux (CES, SIDO, MEDPI)"
+            { "fr": "Management du dispositif pour plus de 400 entreprises accompagnées", "en": "Running the programme for 400+ supported companies" },
+            { "fr": "Coordination avec partenaires et laboratoires, gestion d'un fonds de plus de 6 M€", "en": "Coordination with partners and labs, managing a fund of over €6M" },
+            { "fr": "Création d'outils de communication et représentation sur salons internationaux (CES, SIDO, MEDPI)", "en": "Creating communication tools and representing at international trade shows (CES, SIDO, MEDPI)" }
           ]
         }
       ]
     },
     {
       "company": "Genea-Art",
-      "period": "Sept. 2020 – Janv. 2024",
-      "duration": "3 ans 5 mois",
+      "period": { "fr": "Sept. 2020 – Janv. 2024", "en": "Sep. 2020 – Jan. 2024" },
+      "duration": { "fr": "3 ans 5 mois", "en": "3 yrs 5 mos" },
       "location": "Fontaine",
       "current": false,
       "roles": [
         {
-          "title": "Co-fondateur",
-          "period": "Sept. 2020 – Janv. 2024",
+          "title": { "fr": "Co-fondateur", "en": "Co-founder" },
+          "period": { "fr": "Sept. 2020 – Janv. 2024", "en": "Sep. 2020 – Jan. 2024" },
           "bullets": [
-            "Création et gestion d'une plateforme innovante pour la création et l'impression d'arbres généalogiques"
+            { "fr": "Création et gestion d'une plateforme innovante pour la création et l'impression d'arbres généalogiques", "en": "Built and ran an innovative platform to create and print family trees" }
           ]
         }
       ]
     },
     {
       "company": "CODEL",
-      "period": "Sept. 2012 – Juil. 2014",
-      "duration": "1 an 11 mois",
+      "period": { "fr": "Sept. 2012 – Juil. 2014", "en": "Sep. 2012 – Jul. 2014" },
+      "duration": { "fr": "1 an 11 mois", "en": "1 yr 11 mos" },
       "location": "Chartres",
       "current": false,
       "roles": [
         {
-          "title": "Chargé de Mission Prospection",
-          "period": "Sept. 2012 – Juil. 2014",
+          "title": { "fr": "Chargé de Mission Prospection", "en": "Business Development Officer" },
+          "period": { "fr": "Sept. 2012 – Juil. 2014", "en": "Sep. 2012 – Jul. 2014" },
           "bullets": [
-            "Prospection et accompagnement d'entreprises",
-            "Conseil en implantation et mise en réseau",
-            "Participation à la plateforme de crowdfunding « Coupdepousse28.com »"
+            { "fr": "Prospection et accompagnement d'entreprises", "en": "Prospecting and supporting companies" },
+            { "fr": "Conseil en implantation et mise en réseau", "en": "Advising on market entry and networking" },
+            { "fr": "Participation à la plateforme de crowdfunding « Coupdepousse28.com »", "en": "Contributed to the crowdfunding platform “Coupdepousse28.com”" }
           ]
         }
       ]
     },
     {
       "company": "Ambassade de France au Canada",
-      "period": "Juil. 2011 – Janv. 2012",
-      "duration": "7 mois",
+      "period": { "fr": "Juil. 2011 – Janv. 2012", "en": "Jul. 2011 – Jan. 2012" },
+      "duration": { "fr": "7 mois", "en": "7 mos" },
       "location": "Ottawa",
       "current": false,
       "roles": [
         {
-          "title": "Chargé de mission",
-          "period": "Juil. 2011 – Janv. 2012",
+          "title": { "fr": "Chargé de mission", "en": "Project Officer" },
+          "period": { "fr": "Juil. 2011 – Janv. 2012", "en": "Jul. 2011 – Jan. 2012" },
           "bullets": [
-            "Analyse de marché et veille économique",
-            "Représentation sur divers salons"
+            { "fr": "Analyse de marché et veille économique", "en": "Market analysis and economic intelligence" },
+            { "fr": "Représentation sur divers salons", "en": "Representation at various trade shows" }
           ]
         }
       ]
     },
     {
       "company": "Direction Générale de l'Armement",
-      "period": "Mars 2011 – Juil. 2011",
-      "duration": "5 mois",
+      "period": { "fr": "Mars 2011 – Juil. 2011", "en": "Mar. 2011 – Jul. 2011" },
+      "duration": { "fr": "5 mois", "en": "5 mos" },
       "location": "Bagneux",
       "current": false,
       "roles": [
         {
-          "title": "Chargé de mission",
-          "period": "Mars 2011 – Juil. 2011",
+          "title": { "fr": "Chargé de mission", "en": "Project Officer" },
+          "period": { "fr": "Mars 2011 – Juil. 2011", "en": "Mar. 2011 – Jul. 2011" },
           "bullets": [
-            "Réalisation d'une étude d'opportunité sur une technologie de rupture",
-            "Benchmark, élaboration d'un business plan et analyse SWOT"
+            { "fr": "Réalisation d'une étude d'opportunité sur une technologie de rupture", "en": "Conducted an opportunity study on a disruptive technology" },
+            { "fr": "Benchmark, élaboration d'un business plan et analyse SWOT", "en": "Benchmarking, business plan drafting and SWOT analysis" }
           ]
         }
       ]
@@ -156,22 +181,34 @@
     {
       "school": "Wild Code School",
       "degree": "Data Analyst",
-      "period": "Sept. 2024 – Fév. 2025",
-      "description": "Bootcamp intensif combinant théorie et pratique pour maîtriser l'analyse de données via des outils modernes.",
+      "period": { "fr": "Sept. 2024 – Fév. 2025", "en": "Sep. 2024 – Feb. 2025" },
+      "description": {
+        "fr": "Bootcamp intensif combinant théorie et pratique pour maîtriser l'analyse de données via des outils modernes.",
+        "en": "Intensive bootcamp combining theory and practice to master data analysis with modern tools."
+      },
       "link": "https://www.wildcodeschool.com/fr-fr/formations/data-analyst",
       "highlight": true
     },
     {
       "school": "IRIS Sup'",
-      "degree": "Master 2 - Analyste en stratégie internationale, Défense, Sécurité et Gestion de crise",
+      "degree": {
+        "fr": "Master 2 - Analyste en stratégie internationale, Défense, Sécurité et Gestion de crise",
+        "en": "Master's - International Strategy, Defence, Security & Crisis Management Analyst"
+      },
       "period": "2009 – 2011",
-      "description": "Vice-Président de l'Association des Étudiants.",
+      "description": {
+        "fr": "Vice-Président de l'Association des Étudiants.",
+        "en": "Vice-President of the Student Association."
+      },
       "link": "",
       "highlight": false
     },
     {
       "school": "Université Jean Moulin Lyon 3",
-      "degree": "Licence en Science politique",
+      "degree": {
+        "fr": "Licence en Science politique",
+        "en": "Bachelor's in Political Science"
+      },
       "period": "2004 – 2007",
       "description": "",
       "link": "",
@@ -181,166 +218,81 @@
   "projects": [
     {
       "name": "Meetflix",
-      "tagline": "Système de recommandation de films",
-      "description": "Système de recommandation de films basé sur du machine learning, avec interface interactive.",
-      "tags": [
-        "Python",
-        "Streamlit",
-        "Scikit-learn",
-        "TMDB API"
-      ],
+      "tagline": {
+        "fr": "Système de recommandation de films",
+        "en": "Movie recommendation system"
+      },
+      "description": {
+        "fr": "Système de recommandation de films basé sur du machine learning, avec interface interactive.",
+        "en": "Machine-learning-based movie recommendation system with an interactive interface."
+      },
+      "tags": ["Python", "Streamlit", "Scikit-learn", "TMDB API"],
       "link": "https://github.com/Damdam86/Meetflix",
       "status": "done"
     },
     {
       "name": "StarHub / WildTech",
-      "tagline": "Annuaire des startups françaises",
-      "description": "Base de données de startups françaises avec pipeline ETL complet, enrichissement IA et visualisation interactive.",
-      "tags": [
-        "Prefect",
-        "Selenium",
-        "AWS S3",
-        "PostgreSQL",
-        "Dash"
-      ],
+      "tagline": {
+        "fr": "Annuaire des startups françaises",
+        "en": "Directory of French startups"
+      },
+      "description": {
+        "fr": "Base de données de startups françaises avec pipeline ETL complet, enrichissement IA et visualisation interactive.",
+        "en": "Database of French startups with a full ETL pipeline, AI enrichment and interactive visualisation."
+      },
+      "tags": ["Prefect", "Selenium", "AWS S3", "PostgreSQL", "Dash"],
       "link": "https://github.com/Damdam86/WildTech",
       "status": "wip"
     }
   ],
   "skillGroups": [
     {
-      "category": "Data & IA",
+      "category": { "fr": "Data & IA", "en": "Data & AI" },
       "skills": [
-        {
-          "name": "Python",
-          "level": 80
-        },
-        {
-          "name": "SQL",
-          "level": 75
-        },
-        {
-          "name": "Pandas / NumPy",
-          "level": 80
-        },
-        {
-          "name": "Scikit-learn",
-          "level": 65
-        },
-        {
-          "name": "Dataviz (Plotly, Seaborn)",
-          "level": 75
-        }
+        { "name": "Python", "level": 80 },
+        { "name": "SQL", "level": 75 },
+        { "name": "Pandas / NumPy", "level": 80 },
+        { "name": "Scikit-learn", "level": 65 },
+        { "name": "Dataviz (Plotly, Seaborn)", "level": 75 }
       ]
     },
     {
-      "category": "Outils & Pipelines",
+      "category": { "fr": "Outils & Pipelines", "en": "Tools & Pipelines" },
       "skills": [
-        {
-          "name": "Streamlit / Dash",
-          "level": 75
-        },
-        {
-          "name": "Prefect (ETL)",
-          "level": 60
-        },
-        {
-          "name": "PostgreSQL",
-          "level": 65
-        },
-        {
-          "name": "Selenium / Scraping",
-          "level": 65
-        },
-        {
-          "name": "AWS S3",
-          "level": 55
-        }
+        { "name": "Streamlit / Dash", "level": 75 },
+        { "name": "Prefect (ETL)", "level": 60 },
+        { "name": "PostgreSQL", "level": 65 },
+        { "name": "Selenium / Scraping", "level": 65 },
+        { "name": "AWS S3", "level": 55 }
       ]
     },
     {
-      "category": "Projets & Communication",
+      "category": { "fr": "Projets & Communication", "en": "Projects & Communication" },
       "skills": [
-        {
-          "name": "Gestion de projet",
-          "level": 90
-        },
-        {
-          "name": "Communication digitale",
-          "level": 90
-        },
-        {
-          "name": "Innovation & veille tech",
-          "level": 90
-        },
-        {
-          "name": "Relations publiques",
-          "level": 85
-        }
+        { "name": { "fr": "Gestion de projet", "en": "Project management" }, "level": 90 },
+        { "name": { "fr": "Communication digitale", "en": "Digital communication" }, "level": 90 },
+        { "name": { "fr": "Innovation & veille tech", "en": "Innovation & tech watch" }, "level": 90 },
+        { "name": { "fr": "Relations publiques", "en": "Public relations" }, "level": 85 }
       ]
     }
   ],
   "achievements": [
-    {
-      "icon": "🎰",
-      "title": "8× CES Las Vegas",
-      "detail": "8 éditions du plus grand salon tech mondial"
-    },
-    {
-      "icon": "🏢",
-      "title": "400+ entreprises",
-      "detail": "accompagnées via EASYTECH / EASYINDUS"
-    },
-    {
-      "icon": "💶",
-      "title": "Fonds de 6 M€",
-      "detail": "gestion d'un dispositif d'innovation"
-    },
-    {
-      "icon": "🌍",
-      "title": "International",
-      "detail": "Ambassade de France au Canada, salons à l'étranger"
-    },
-    {
-      "icon": "🚀",
-      "title": "Reconversion Data",
-      "detail": "de la com' à la data science en 2025"
-    }
+    { "icon": "🎰", "title": "8× CES Las Vegas", "detail": { "fr": "8 éditions du plus grand salon tech mondial", "en": "8 editions of the world's largest tech show" } },
+    { "icon": "🏢", "title": { "fr": "400+ entreprises", "en": "400+ companies" }, "detail": { "fr": "accompagnées via EASYTECH / EASYINDUS", "en": "supported via EASYTECH / EASYINDUS" } },
+    { "icon": "💶", "title": { "fr": "Fonds de 6 M€", "en": "€6M fund" }, "detail": { "fr": "gestion d'un dispositif d'innovation", "en": "managing an innovation programme" } },
+    { "icon": "🌍", "title": "International", "detail": { "fr": "Ambassade de France au Canada, salons à l'étranger", "en": "French Embassy in Canada, trade shows abroad" } },
+    { "icon": "🚀", "title": { "fr": "Reconversion Data", "en": "Data career switch" }, "detail": { "fr": "de la com' à la data science en 2025", "en": "from communications to data science in 2025" } }
   ],
   "interests": [
-    {
-      "icon": "🕹️",
-      "label": "Jeux rétro & de gestion"
-    },
-    {
-      "icon": "🏙️",
-      "label": "City builders"
-    },
-    {
-      "icon": "🎸",
-      "label": "Nickelback"
-    },
-    {
-      "icon": "🌌",
-      "label": "Stargate"
-    },
-    {
-      "icon": "📱",
-      "label": "Dernières innovations tech"
-    },
-    {
-      "icon": "🤖",
-      "label": "IA & data"
-    }
+    { "icon": "🕹️", "label": { "fr": "Jeux rétro & de gestion", "en": "Retro & management games" } },
+    { "icon": "🏙️", "label": "City builders" },
+    { "icon": "🎸", "label": "Nickelback" },
+    { "icon": "🌌", "label": "Stargate" },
+    { "icon": "📱", "label": { "fr": "Dernières innovations tech", "en": "Latest tech innovations" } },
+    { "icon": "🤖", "label": { "fr": "IA & data", "en": "AI & data" } }
   ],
   "languages": [
-    {
-      "name": "Français",
-      "level": "Langue maternelle"
-    },
-    {
-      "name": "Anglais",
-      "level": "Professionnel"
-    }
+    { "name": { "fr": "Français", "en": "French" }, "level": { "fr": "Langue maternelle", "en": "Native" } },
+    { "name": { "fr": "Anglais", "en": "English" }, "level": { "fr": "Professionnel", "en": "Professional" } }
   ]
 }

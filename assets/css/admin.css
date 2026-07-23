@@ -202,6 +202,23 @@ textarea { resize: vertical; line-height: 1.5; }
 .checkbox-field { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--text-soft); cursor: pointer; }
 .checkbox-field input { width: auto; }
 
+/* Champs bilingues FR / EN */
+.i18n-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.i18n-stack { display: flex; flex-direction: column; gap: 8px; }
+.i18n-input { display: flex; align-items: stretch; gap: 0; }
+.i18n-input .lang-tag {
+  display: inline-flex; align-items: center;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+  padding: 0 8px;
+  border: 1px solid var(--border-2); border-right: none;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  background: var(--surface-2); color: var(--text-mute);
+}
+.i18n-input .lang-tag.fr { color: var(--accent); }
+.i18n-input .lang-tag.en { color: var(--accent-3); }
+.i18n-input input, .i18n-input textarea { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.i18n-row { display: flex; gap: 8px; align-items: flex-start; }
+
 .sub-list { margin-top: 6px; display: flex; flex-direction: column; gap: 8px; }
 .inline-row { display: flex; gap: 8px; align-items: center; }
 .inline-row input { flex: 1; }
